@@ -1,0 +1,29 @@
+[package]
+name = "contextor"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Local-first repository intelligence for AI coding agents"
+license = "Apache-2.0"
+readme = "README.md"
+keywords = ["ai-agents", "repository", "developer-tools", "cli", "context"]
+categories = ["command-line-utilities", "development-tools"]
+exclude = ["docs/", "assets/"]
+
+[dependencies]
+anyhow = "1.0.105"
+clap = { version = "4.6.10", features = ["derive"] }
+globset = "0.4.22"
+ignore = "0.4.35"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+sha2 = "0.11.3"
+toml = "1.2.3"
+
+[dev-dependencies]
+tempfile = "3.27.0"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true

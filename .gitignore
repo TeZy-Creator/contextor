@@ -1,0 +1,10 @@
+/target/
+/contextor.md
+/contextor.json
+/.contextor/
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+*.swp

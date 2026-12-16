@@ -1,0 +1,41 @@
+---
+name: Feature request
+description: Suggest a capability, an ecosystem to support, or a behavior change.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Contextor is deliberately small and local-first: no network calls, no AI
+        providers, no background processes, no database. Requests that keep it
+        that way are much easier to accept.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What you are trying to do today, and where Contextor gets in the way.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: The smallest change that would solve it. Flag names, config keys, output sections.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Other tools, scripts or flags you tried.
+    validations:
+      required: false
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Constraints
+      options:
+        - label: This works offline and needs no account, API key or network access.
+          required: true
+        - label: This does not execute repository code or build commands.
+          required: true

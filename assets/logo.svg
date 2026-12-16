@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="Contextor logo">
+  <title>Contextor</title>
+  <rect width="96" height="96" rx="20" fill="#12151a"/>
+  <g stroke="#6f7b8a" stroke-width="3" stroke-linecap="round" fill="none">
+    <path d="M26 26h10"/>
+    <path d="M26 26v44"/>
+    <path d="M26 48h10"/>
+    <path d="M26 70h10"/>
+  </g>
+  <g fill="#e8e4d9">
+    <rect x="18" y="18" width="8" height="8" rx="1.5"/>
+    <rect x="36" y="22" width="6" height="8" rx="1.5"/>
+    <rect x="36" y="44" width="6" height="8" rx="1.5"/>
+    <rect x="36" y="66" width="6" height="8" rx="1.5"/>
+  </g>
+  <path d="M46 48h14" stroke="#e0a34a" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <rect x="60" y="34" width="22" height="28" rx="4" fill="none" stroke="#e0a34a" stroke-width="3"/>
+  <g stroke="#e0a34a" stroke-width="3" stroke-linecap="round">
+    <path d="M66 41h10"/>
+    <path d="M66 48h10"/>
+    <path d="M66 55h6"/>
+  </g>
+</svg>

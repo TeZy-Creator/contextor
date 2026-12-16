@@ -1,0 +1,91 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: "0"
+
+jobs:
+  check:
+    name: Check and test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - name: Format
+        run: cargo fmt --all --check
+      # RUSTFLAGS is a per-step env var so parallel jobs cannot see different
+      # values; the same pattern is used for the test and build steps.
+      - name: Clippy
+        run: cargo clippy --all-targets --all-features
+        env:
+          RUSTFLAGS: -D warnings
+      - name: Test
+        run: cargo test --all-targets
+        env:
+          RUSTFLAGS: -D warnings
+      # Builds on every runner. That is a build result, not proof the platform
+      # was validated by users; see docs/report.md for what was actually run.
+      - name: Build release binary
+        run: cargo build --release --locked
+      - name: Smoke test
+        shell: bash
+        run: |
+          set -euo pipefail
+          export CONTEXTOR_DATA_DIR="$RUNNER_TEMP/contextor-data"
+          bin="target/release/contextor"
+          if [ -f "$bin.exe" ]; then bin="$bin.exe"; fi
+          "$bin" --version
+          "$bin" analyze . --format json > "$RUNNER_TEMP/analysis.json"
+          grep -q '"files"' "$RUNNER_TEMP/analysis.json"
+          "$bin" generate . --output "$RUNNER_TEMP/context-smoke"
+          test -s "$RUNNER_TEMP/context-smoke/contextor.md"
+          test -s "$RUNNER_TEMP/context-smoke/contextor.json"
+          "$bin" doctor . --format json > "$RUNNER_TEMP/doctor.json"
+          # analyze/doctor/generate must not write inside the repository.
+          if [ -e contextor.md ] || [ -e contextor.json ]; then
+            echo "generate wrote into the repository root unexpectedly"; exit 1
+          fi
+          git status --porcelain > "$RUNNER_TEMP/status.txt"
+          test ! -s "$RUNNER_TEMP/status.txt" || { echo "repository changed:"; cat "$RUNNER_TEMP/status.txt"; exit 1; }
+      - name: Package binary
+        shell: bash
+        run: |
+          set -euo pipefail
+          name="contextor-$(grep -m1 '^version' Cargo.toml | cut -d'"' -f2)-${{ runner.os }}-${{ runner.arch }}"
+          mkdir -p "dist/$name"
+          if [ -f target/release/contextor.exe ]; then
+            cp target/release/contextor.exe "dist/$name/"
+          else
+            cp target/release/contextor "dist/$name/"
+          fi
+          cp README.md LICENSE CHANGELOG.md "dist/$name/"
+          if [ "${{ runner.os }}" = "Windows" ]; then
+            (cd dist && powershell -NoProfile -Command "Compress-Archive -Path '$name' -DestinationPath '$name.zip'")
+          else
+            (cd dist && tar -czf "$name.tar.gz" "$name")
+          fi
+          ls -l dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: contextor-${{ matrix.os }}-${{ runner.arch }}
+          path: |
+            dist/*.zip
+            dist/*.tar.gz
+          if-no-files-found: error
+          retention-days: 14

@@ -1,0 +1,54 @@
+---
+name: Bug report
+description: Something Contextor did wrong, crashed, or misreported.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Please do not paste repository contents, tokens or
+        secrets. Paths and file names are usually enough.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you expected, and what you got instead.
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command
+      description: The exact command you ran, with any flags.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output or error
+      description: Relevant output. Redact paths and secrets if needed.
+      render: text
+    validations:
+      required: false
+  - type: input
+    id: version
+    attributes:
+      label: Contextor version
+      description: Output of `contextor --version`.
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Operating system and Rust version
+      placeholder: Windows 11, Rust 1.88
+    validations:
+      required: true
+  - type: textarea
+    id: repository-shape
+    attributes:
+      label: Repository shape
+      description: Languages, monorepo or single package, anything unusual (symlinks, submodules, huge files).
+    validations:
+      required: false
