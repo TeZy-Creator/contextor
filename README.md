@@ -62,9 +62,9 @@ cargo install --path .
 Nothing is published to crates.io or shipped as a prebuilt archive yet, so
 neither `cargo install contextor` nor a download link will work today.
 
-Platforms: built and tested on Windows x64. The CI workflow is configured to
-build and test on Linux and macOS as well; until those runs exist and pass,
-treat Linux and macOS as unproven.
+Platforms: built and tested on Windows x64 locally; CI builds, tests and
+smoke-tests on Windows, Ubuntu and macOS runners (all green). Linux/macOS are
+CI-validated but not yet validated by users on real hardware there.
 
 ## Usage
 

@@ -78,8 +78,9 @@ cargo clippy --all-targets --all-features -- -D warnings
 ```
 
 Requires Rust 1.88 or newer (`edition = "2024"`). `Cargo.lock` is committed.
-Verified locally only on Windows x64; the CI workflow builds and tests on
-Ubuntu, Windows and macOS, but those results are not yet available.
+Verified locally on Windows x64; CI additionally builds, tests and smoke-tests
+on Ubuntu, Windows and macOS runners (first CI runs green on all three OS,
+commit d4c5133). No user validation on Linux/macOS hardware yet.
 
 ## 4. Test results
 
@@ -222,7 +223,8 @@ counted as files and skipped for naming, frameworks and commands.
 
 ## 8. Remaining work
 
-- Validate Linux and macOS builds (CI is configured, not yet run).
+- Validate Linux and macOS on real user hardware (CI build/test/smoke passes
+  on all three runner OSes, but no end-user validation there yet).
 - Prebuilt binaries and a release workflow; nothing is published to crates.io.
 - Deeper framework coverage (Svelte/Solid, Fastify plugins, Gradle Kotlin DSL
   versions, monorepo workspace traversal).
